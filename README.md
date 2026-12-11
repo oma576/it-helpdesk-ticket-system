@@ -1,8 +1,19 @@
 # IT Help Desk Ticket System
 
-A command-line ticketing system written in Python for logging, prioritizing, assigning, and resolving IT support requests, the same workflow a real help desk uses. Tickets are saved to a JSON file, so they're still there the next time you run the program.
+**A program that tracks IT support requests from "my printer is broken" to "fixed," the same way a real help desk does.**
+
+When someone has a tech problem, a help desk opens a **ticket**: a record of the issue, how urgent it is, who's working on it, and how it was fixed. This program does that from the command line. You can log new issues, set their priority, assign them to a technician, mark them resolved with a note, search past tickets, and get a report on how the team is doing. Tickets are saved to a file, so nothing is lost when you close the program.
 
 It started as a class assignment in CSE 1321 at Kennesaw State University. I expanded it into a full tool with saved data, technician assignment, search, and reporting.
+
+| Real help desk task | How this program handles it |
+|---|---|
+| A user reports a problem | **Add ticket** with a description and priority |
+| Urgent issues get handled first | Priorities: **Critical, High, Medium, Low** |
+| A tech takes ownership | **Assign** the ticket to a technician |
+| The fix is recorded for next time | **Resolve** with a note and timestamp |
+| "Has this happened before?" | **Search** by keyword or technician |
+| A manager checks the team's workload | **Report**: resolution rate, unassigned tickets, open tickets per tech |
 
 ## Features
 
@@ -81,6 +92,21 @@ Low       total=1  open=1  resolved=0
 - A SQLite database in place of the JSON file
 - Separate logins for technicians and end users
 - Exporting the report to a CSV file
+
+<details>
+<summary><b>📖 Key terms, explained simply</b> (click to expand)</summary>
+
+| Term | Plain-English meaning |
+|---|---|
+| **Ticket** | A record of one support request: the problem, its priority, who owns it, and how it was fixed. |
+| **Priority** | How urgent a ticket is. A whole office offline is *Critical*; a toner refill is *Low*. |
+| **Resolution rate** | The percentage of tickets that have been fixed. |
+| **Command-line program** | A program you use by typing in a terminal window instead of clicking buttons. |
+| **JSON file** | A simple text file format for storing data. Here it's where tickets are saved between runs. |
+| **Class / object** (programming) | A blueprint (`SupportTicket`) and the individual things built from it (each ticket). |
+| **Input validation** | Checking what the user typed before using it, so bad input gets a helpful message instead of crashing the program. |
+
+</details>
 
 ## Author
 
